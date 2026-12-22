@@ -24,7 +24,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 24px; }
 
-    /* हेडर */
     .header {
       background: var(--primary);
       color: #fff;
@@ -61,7 +60,6 @@
 
     .container { max-width: 720px; margin: 12px auto; padding: 0 12px; }
 
-    /* प्रश्न कार्ड */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -94,7 +92,6 @@
       font-weight: 500;
     }
 
-    /* विकल्प */
     .options { display: flex; flex-direction: column; gap: 10px; }
     .opt-btn {
       display: flex;
@@ -143,7 +140,6 @@
       box-shadow: inset 0 0 0 3px #fff;
     }
 
-    /* निचले बटन */
     .actions {
       display: grid;
       grid-template-columns: 44px 1fr 1fr 1.2fr;
@@ -176,7 +172,6 @@
       cursor: pointer;
     }
 
-    /* प्रश्न पैलेट */
     .palette-head {
       display: flex;
       justify-content: space-between;
@@ -216,7 +211,6 @@
     .legend-item { display: flex; align-items: center; gap: 6px; }
     .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 
-    /* रिजल्ट व समीक्षा */
     .score-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -263,19 +257,38 @@
     .tag-correct { background: var(--primary-light); color: var(--primary); }
     .tag-wrong { background: var(--danger-bg); color: var(--danger); }
     .tag-skip { background: #eef2f5; color: var(--muted); }
+    .bookmark-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bookmark-btn.active {
+      background: #fff8db;
+      border-color: #f0c000;
+      color: #8a6d00;
+    }
+    .review-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-  <!-- हेडर -->
   <div class="header">
     <div class="test-title" id="testTitle">छत्तीसगढ़ सामान्य ज्ञान टेस्ट</div>
     <div class="timer-box" id="timerDisplay">30:00</div>
     <button class="submit-top-btn" id="topSubmitBtn" onclick="confirmSubmit()">जमा करें</button>
   </div>
 
-  <!-- परीक्षा स्क्रीन -->
   <div class="container" id="examScreen">
     <div class="card">
       <div class="q-meta">
@@ -309,7 +322,6 @@
     </div>
   </div>
 
-  <!-- परिणाम और समीक्षा स्क्रीन -->
   <div class="container hidden" id="resultScreen">
     <div class="card">
       <h3 style="margin-bottom:4px;">परीक्षा परिणाम</h3>
@@ -333,6 +345,7 @@
           <option value="wrong">गलत</option>
           <option value="skip">छोड़े गए</option>
           <option value="marked">पुनर्विचार हेतु</option>
+          <option value="bookmarked">बुकमार्क किए गए</option>
         </select>
       </div>
       <div id="reviewList"></div>
@@ -340,32 +353,20 @@
   </div>
 
   <script>
-    // यहाँ अपना Google Apps Script Web App URL डालें (खाली होने पर नमूना प्रश्न चलेंगे)
+    // यहाँ अपना Apps Script Web App URL डालें
     const API_URL = "https://script.google.com/macros/s/AKfycbx4vOX2z_jwhpcW6435feXSSeGAU7O9_FNqUGjEcBrs8fNTbUEMntprLLwYqWon7oiU5A/exec";
 
     const urlParams = new URLSearchParams(window.location.search);
     const TEST_ID = urlParams.get("testID") || "T1";
 
-    // नमूना हिंदी प्रश्न (जब तक API_URL न जोड़ा जाए)
     let questions = [
       {
         id: "Q1",
-        question: "निम्नलिखित घटनाओं को कालक्रम (प्राचीन से नवीन) में व्यवस्थित कीजिए-\n(a) धनोरा के महापाषाण स्मारकों का उत्खनन\n(b) आरंग-गुजरा से गोनगल श्रेणी के आहत सिक्कों की खोज\n(c) आर्यों का दक्षिण की ओर बढ़ना\n(d) दक्षिण कोसल में मौर्य शासन का आरंभ",
-        options: [
-          "c → d → b → a",
-          "c → d → a → b",
-          "d → c → a → b",
-          "c → a → d → b"
-        ],
-        answer: 2,
-        marks: 1,
-        negative: 0.25,
-        explanation: "आर्यों का दक्षिण प्रसार लगभग 800 ई.पू. में हुआ और मौर्य शासन 323 ई.पू. से आरंभ हुआ। धनोरा का उत्खनन 1956-57 में और आरंग-गुजरा के आहत सिक्कों की खोज 1969-70 में हुई।"
-      },
-      {
-        id: "Q2",
         question: "निम्नलिखित में से कौन सी कंप्यूटर भाषा नहीं है?",
-        options: ["पास्कल", "यूनिक्स", "फोरट्रान", "कोबाल"],
+        opt1: "पास्कल",
+        opt2: "यूनिक्स",
+        opt3: "फोरट्रान",
+        opt4: "कोबाल",
         answer: 2,
         marks: 1,
         negative: 0.25,
@@ -381,6 +382,19 @@
     let timerInterval = null;
     let isSubmitted = false;
 
+    const BOOKMARK_KEY = `cggk_bookmarks_${TEST_ID}`;
+    let bookmarkedIds = JSON.parse(localStorage.getItem(BOOKMARK_KEY) || "[]");
+
+    function getQuestionOptions(q) {
+      if (Array.isArray(q.options) && q.options.length > 0) {
+        return q.options.map(o => String(o ?? "").trim()).filter(Boolean);
+      }
+      return [q.opt1, q.opt2, q.opt3, q.opt4, q.Option_1, q.Option_2, q.Option_3, q.Option_4]
+        .slice(0, 4)
+        .map(o => String(o ?? "").trim())
+        .filter(Boolean);
+    }
+
     async function init() {
       if (API_URL) {
         try {
@@ -395,7 +409,7 @@
             if (data.durationMinutes) durationSeconds = Number(data.durationMinutes) * 60;
           }
         } catch (err) {
-          console.log("API लोड नहीं हुआ, नमूना प्रश्न चल रहे हैं:", err);
+          console.log("API लोड नहीं हुआ:", err);
         }
       }
 
@@ -438,10 +452,11 @@
       document.getElementById("qText").textContent = q.question;
 
       const labels = ["अ", "ब", "स", "द", "इ"];
+      const opts = getQuestionOptions(q);
       const box = document.getElementById("optionsBox");
       box.innerHTML = "";
 
-      q.options.forEach((optText, i) => {
+      opts.forEach((optText, i) => {
         const btn = document.createElement("button");
         btn.className = "opt-btn" + (userAnswers[currentIndex] === i + 1 ? " selected" : "");
         btn.onclick = () => selectOption(i + 1);
@@ -562,7 +577,6 @@
       if (API_URL) {
         fetch(API_URL, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             action: "submitResult",
             testID: TEST_ID,
@@ -572,6 +586,14 @@
           })
         }).catch(() => {});
       }
+    }
+
+    function toggleBookmark(qId) {
+      const idx = bookmarkedIds.indexOf(qId);
+      if (idx === -1) bookmarkedIds.push(qId);
+      else bookmarkedIds.splice(idx, 1);
+      localStorage.setItem(BOOKMARK_KEY, JSON.stringify(bookmarkedIds));
+      renderReview();
     }
 
     function renderReview() {
@@ -589,18 +611,29 @@
         if (filter === "wrong" && status !== "wrong") return;
         if (filter === "skip" && status !== "skip") return;
         if (filter === "marked" && !markedForReview[idx]) return;
+        if (filter === "bookmarked" && !bookmarkedIds.includes(q.id)) return;
 
         const tagClass = status === "correct" ? "tag-correct" : status === "wrong" ? "tag-wrong" : "tag-skip";
         const tagText = status === "correct" ? "सही उत्तर" : status === "wrong" ? "गलत उत्तर" : "छोड़ा गया";
 
+        const opts = getQuestionOptions(q);
         let optsHtml = "";
-        q.options.forEach((opt, i) => {
+        opts.forEach((opt, i) => {
           let cls = "opt-btn";
           if (i + 1 === ca) cls += " correct";
           else if (i + 1 === ua && ua !== ca) cls += " wrong";
           const mark = i + 1 === ca ? " ✓" : (i + 1 === ua && ua !== ca ? " ✗" : "");
           optsHtml += `<div class="${cls}" style="cursor:default;"><strong>${labels[i]}.</strong> <span>${opt}${mark}</span></div>`;
         });
+
+        const isSaved = bookmarkedIds.includes(q.id);
+        const bmHtml = `
+          <div class="review-footer">
+            <button class="bookmark-btn ${isSaved ? "active" : ""}" onclick="toggleBookmark('${q.id}')">
+              ${isSaved ? "★ बुकमार्क किया गया" : "☆ बुकमार्क"}
+            </button>
+          </div>
+        `;
 
         const item = document.createElement("div");
         item.className = "card";
@@ -613,6 +646,7 @@
           <div class="q-text">${q.question}</div>
           <div class="options">${optsHtml}</div>
           ${q.explanation ? `<div class="explain-box">💡 ${q.explanation}</div>` : ""}
+          ${bmHtml}
         `;
         list.appendChild(item);
       });
