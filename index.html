@@ -2,661 +2,744 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ऑनलाइन परीक्षा (CBT)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CG GK CLASSES - CBT ऑनलाइन टेस्ट</title>
   <style>
     :root {
-      --primary: #136b43;
-      --primary-light: #e6f4ed;
-      --danger: #d9534f;
-      --danger-bg: #fdeaea;
-      --purple: #6f42c1;
-      --purple-bg: #f3ecff;
-      --border: #d9e2ec;
-      --bg: #f4f7f5;
+      --primary: #1a56db;
+      --primary-dark: #1e429f;
+      --success: #057a55;
+      --danger: #e02424;
+      --warning: #c27803;
+      --purple: #6c2bd9;
+      --bg: #f3f4f6;
       --card: #ffffff;
-      --text: #1f2933;
-      --muted: #52606d;
-      --explain-bg: #fff8db;
-      --explain-border: #f0d77b;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #d1d5db;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 24px; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
     .header {
       background: var(--primary);
       color: #fff;
-      padding: 12px 14px;
+      padding: 12px 16px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      align-items: center;
       position: sticky;
       top: 0;
-      z-index: 20;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-    }
-    .test-title { font-size: 15px; font-weight: 700; line-height: 1.3; flex: 1; }
-    .timer-box {
-      background: #fff;
-      color: var(--text);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 14px;
-      white-space: nowrap;
-    }
-    .submit-top-btn {
-      background: #fff;
-      color: var(--primary);
-      border: none;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     }
 
-    .container { max-width: 720px; margin: 12px auto; padding: 0 12px; }
+    .header-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .header-sub {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .timer-box {
+      background: rgba(255,255,255,0.2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .timer-box.low {
+      background: var(--danger);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px;
+      flex: 1;
+    }
 
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
       margin-bottom: 14px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
-    .q-meta {
+
+    .center-box {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid #e5e7eb;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 14px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .q-topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
       gap: 8px;
     }
-    .q-num { font-size: 16px; font-weight: 700; }
-    .marks-badge {
-      background: #eef2f5;
-      color: var(--muted);
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .q-text {
-      font-size: 16px;
-      line-height: 1.6;
-      margin-bottom: 14px;
-      white-space: pre-line;
-      font-weight: 500;
+
+    .q-num {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 15px;
     }
 
-    .options { display: flex; flex-direction: column; gap: 10px; }
-    .opt-btn {
+    .palette-toggle-btn {
+      background: #e0e7ff;
+      color: var(--primary-dark);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .q-text {
+      font-size: 17px;
+      line-height: 1.6;
+      font-weight: 600;
+      margin-bottom: 16px;
+      white-space: pre-wrap;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      width: 100%;
-      text-align: left;
-      background: #fff;
+      padding: 12px 14px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #fff;
       font-size: 15px;
       line-height: 1.45;
-      color: var(--text);
-      cursor: pointer;
-      transition: 0.15s;
     }
-    .opt-btn:hover { border-color: var(--primary); }
-    .opt-btn.selected {
+
+    .option-item:hover {
       border-color: var(--primary);
-      background: var(--primary-light);
+      background: #f8fafc;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
       font-weight: 600;
     }
-    .opt-btn.correct {
-      border-color: var(--primary);
-      background: var(--primary-light);
-    }
-    .opt-btn.wrong {
-      border-color: var(--danger);
-      background: var(--danger-bg);
-    }
-    .radio-circle {
-      width: 18px;
-      height: 18px;
+
+    .opt-badge {
+      min-width: 26px;
+      height: 26px;
       border-radius: 50%;
-      border: 2px solid #9aa5b1;
-      flex-shrink: 0;
-      margin-top: 2px;
+      background: #e5e7eb;
+      color: #374151;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-    .opt-btn.selected .radio-circle {
-      border-color: var(--primary);
-      background: var(--primary);
-      box-shadow: inset 0 0 0 3px #fff;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
     }
 
-    .actions {
-      display: grid;
-      grid-template-columns: 44px 1fr 1fr 1.2fr;
-      gap: 8px;
-      margin-top: 16px;
-    }
-    .btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 10px 8px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
-    .btn-review { border-color: var(--purple); color: var(--purple); background: var(--purple-bg); }
-    .btn-save { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .btn-full {
-      width: 100%;
-      margin-top: 14px;
-      padding: 12px;
-      font-size: 15px;
+    .option-item.selected .opt-badge {
       background: var(--primary);
       color: #fff;
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
       border: none;
-      border-radius: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .palette-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      font-size: 14px;
-      font-weight: 700;
-    }
-    .palette-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-    }
-    .pal-btn {
-      height: 38px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-weight: 700;
+      padding: 11px 14px;
       font-size: 14px;
-      cursor: pointer;
-      color: var(--text);
-    }
-    .pal-btn.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .pal-btn.not-answered { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
-    .pal-btn.marked { background: var(--purple); color: #fff; border-color: var(--purple); }
-    .pal-btn.current { outline: 2px solid #111; outline-offset: 1px; }
-
-    .legend {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 14px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .legend-item { display: flex; align-items: center; gap: 6px; }
-    .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-
-    .score-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .score-box {
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-    }
-    .score-val { font-size: 18px; font-weight: 800; color: var(--primary); }
-    .score-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-    .filter-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    select {
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-size: 14px;
-      background: #fff;
-    }
-    .explain-box {
-      margin-top: 12px;
-      background: var(--explain-bg);
-      border: 1px solid var(--explain-border);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 14px;
-      line-height: 1.55;
-    }
-    .status-tag {
-      font-size: 12px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-weight: 700;
-    }
-    .tag-correct { background: var(--primary-light); color: var(--primary); }
-    .tag-wrong { background: var(--danger-bg); color: var(--danger); }
-    .tag-skip { background: #eef2f5; color: var(--muted); }
-    .bookmark-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      transition: opacity 0.15s;
     }
-    .bookmark-btn.active {
-      background: #fff8db;
-      border-color: #f0c000;
-      color: #8a6d00;
-    }
-    .review-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
+
+    .btn:active { opacity: 0.8; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-light { background: #e5e7eb; color: #1f2937; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: #374151; }
+
+    .full-width { grid-column: 1 / -1; }
+
+    .palette-section {
+      display: none;
       margin-top: 12px;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 12px;
     }
+
+    .palette-section.open {
+      display: block;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .p-btn {
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .p-btn.current { outline: 2px solid var(--primary); outline-offset: 1px; }
+    .p-btn.answered { background: var(--success); color: #fff; border-color: var(--success); }
+    .p-btn.review { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .p-btn.answered-review { background: var(--purple); color: #fff; border: 2px solid var(--success); }
+    .p-btn.visited { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    @media (min-width: 600px) {
+      .result-stats { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stat-box {
+      padding: 14px 10px;
+      border-radius: 10px;
+      text-align: center;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+
+    .stat-val { font-size: 22px; font-weight: 800; }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .review-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    .review-opt {
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-top: 6px;
+      font-size: 14px;
+      background: #f9fafb;
+    }
+
+    .review-opt.correct { background: #def7ec; color: #03543f; font-weight: 600; border: 1px solid #84e1bc; }
+    .review-opt.wrong { background: #fde8e8; color: #9b1c1c; font-weight: 600; border: 1px solid #f8b4b4; }
+
+    .explanation-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-  <div class="header">
-    <div class="test-title" id="testTitle">छत्तीसगढ़ सामान्य ज्ञान टेस्ट</div>
-    <div class="timer-box" id="timerDisplay">30:00</div>
-    <button class="submit-top-btn" id="topSubmitBtn" onclick="confirmSubmit()">जमा करें</button>
-  </div>
-
-  <div class="container" id="examScreen">
-    <div class="card">
-      <div class="q-meta">
-        <div class="q-num" id="qNumber">प्रश्न 1 / 1</div>
-        <div class="marks-badge" id="marksBadge">+1 / -0.25</div>
-      </div>
-      <div class="q-text" id="qText">प्रश्न लोड हो रहे हैं...</div>
-      <div class="options" id="optionsBox"></div>
-
-      <div class="actions">
-        <button class="btn" onclick="prevQuestion()" title="पिछला प्रश्न">◀</button>
-        <button class="btn" onclick="clearResponse()">उत्तर हटाएँ</button>
-        <button class="btn btn-review" onclick="markForReview()">पुनर्विचार</button>
-        <button class="btn btn-save" onclick="saveAndNext()">सहेजें और आगे →</button>
-      </div>
+  <header class="header">
+    <div>
+      <div class="header-title" id="headerTitle">CG GK CLASSES - CBT टेस्ट</div>
+      <div class="header-sub" id="headerSub">ऑनलाइन परीक्षा पोर्टल</div>
     </div>
+    <div class="timer-box hidden" id="timerBox">00:00</div>
+  </header>
 
-    <div class="card">
-      <div class="palette-head">
-        <span>प्रश्न सूची</span>
-        <span id="answeredCount">0/0 उत्तरित</span>
-      </div>
-      <div class="palette-grid" id="paletteGrid"></div>
-      <div class="legend">
-        <div class="legend-item"><span class="dot" style="background:var(--primary)"></span>उत्तर दिया</div>
-        <div class="legend-item"><span class="dot" style="background:var(--danger-bg);border:1px solid var(--danger)"></span>उत्तर नहीं दिया</div>
-        <div class="legend-item"><span class="dot" style="background:var(--purple)"></span>पुनर्विचार हेतु</div>
-        <div class="legend-item"><span class="dot" style="background:#fff;border:1px solid var(--border)"></span>देखा नहीं</div>
-      </div>
-      <button class="btn-full" onclick="confirmSubmit()">परीक्षा जमा करें</button>
-    </div>
-  </div>
+  <main class="container">
+    <section id="loadingView" class="card center-box">
+      <div class="spinner"></div>
+      <p style="font-weight: 600;">प्रश्न लोड हो रहे हैं, कृपया प्रतीक्षा करें...</p>
+    </section>
 
-  <div class="container hidden" id="resultScreen">
-    <div class="card">
-      <h3 style="margin-bottom:4px;">परीक्षा परिणाम</h3>
-      <div style="font-size:13px;color:var(--muted);" id="resultSubtitle">आपका प्रदर्शन विवरण</div>
-      <div class="score-grid">
-        <div class="score-box"><div class="score-val" id="resScore">0</div><div class="score-lbl">कुल अंक</div></div>
-        <div class="score-box"><div class="score-val" id="resPercent">0%</div><div class="score-lbl">प्रतिशत</div></div>
-        <div class="score-box"><div class="score-val" id="resCorrect">0</div><div class="score-lbl">सही उत्तर</div></div>
-        <div class="score-box"><div class="score-val" id="resWrong" style="color:var(--danger)">0</div><div class="score-lbl">गलत उत्तर</div></div>
-        <div class="score-box"><div class="score-val" id="resSkip" style="color:var(--muted)">0</div><div class="score-lbl">छोड़े गए</div></div>
-        <div class="score-box"><div class="score-val" id="resTotal">0</div><div class="score-lbl">कुल प्रश्न</div></div>
-      </div>
-    </div>
+    <section id="errorView" class="card center-box hidden">
+      <h3 style="color: var(--danger); margin-bottom: 8px;">टेस्ट लोड नहीं हो सका</h3>
+      <p id="errorMessage" style="color: var(--muted); margin-bottom: 16px;"></p>
+      <button class="btn btn-primary" onclick="location.reload()">पुनः प्रयास करें</button>
+    </section>
 
-    <div class="card">
-      <div class="filter-row">
-        <h3>उत्तर समीक्षा</h3>
-        <select id="reviewFilter" onchange="renderReview()">
-          <option value="all">सभी प्रश्न</option>
-          <option value="correct">सही</option>
-          <option value="wrong">गलत</option>
-          <option value="skip">छोड़े गए</option>
-          <option value="marked">पुनर्विचार हेतु</option>
-          <option value="bookmarked">बुकमार्क किए गए</option>
-        </select>
+    <section id="introView" class="card hidden">
+      <h2 id="introTestTitle" style="margin-bottom: 10px; color: var(--primary);">टेस्ट निर्देश</h2>
+      <div style="font-size: 15px; line-height: 1.7; margin-bottom: 16px;">
+        <p>• कुल प्रश्न: <strong id="introTotalQ">0</strong></p>
+        <p>• कुल समय: <strong id="introTime">0 मिनट</strong></p>
+        <p>• सही उत्तर के लिए: <strong>+1 अंक</strong> (कोई माइनस मार्किंग नहीं)</p>
+        <p>• प्रत्येक प्रश्न के बाद <strong>Save &amp; Next</strong> पर क्लिक करें।</p>
       </div>
-      <div id="reviewList"></div>
-    </div>
-  </div>
+      <button class="btn btn-success full-width" style="width:100%; font-size:16px; padding:14px;" onclick="startExam()">
+        टेस्ट शुरू करें (Start Test)
+      </button>
+    </section>
+
+    <section id="examView" class="hidden">
+      <div class="card">
+        <div class="q-topbar">
+          <div class="q-num" id="qCounter">प्रश्न 1 / 0</div>
+          <button class="palette-toggle-btn" onclick="togglePalette()">प्रश्न सूची (Palette)</button>
+        </div>
+
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="optionsContainer"></div>
+
+        <div class="actions-grid">
+          <button class="btn btn-light" id="prevBtn" onclick="prevQuestion()">⬅ पिछला (Previous)</button>
+          <button class="btn btn-primary" id="nextBtn" onclick="saveAndNext()">सेव और अगला (Save &amp; Next) ➡</button>
+          <button class="btn btn-purple" onclick="markForReview()">रिव्यू के लिए मार्क करें</button>
+          <button class="btn btn-outline" onclick="clearResponse()">उत्तर हटाएँ (Clear)</button>
+          <button class="btn btn-danger full-width" onclick="confirmSubmit()">टेस्ट सबमिट करें (Submit Test)</button>
+        </div>
+
+        <div class="palette-section" id="paletteSection">
+          <div class="legend">
+            <span class="legend-item"><i class="dot" style="background: var(--success);"></i> उत्तर दिया</span>
+            <span class="legend-item"><i class="dot" style="background: #fee2e2; border:1px solid #fca5a5;"></i> देखा पर उत्तर नहीं</span>
+            <span class="legend-item"><i class="dot" style="background: var(--purple);"></i> रिव्यू</span>
+            <span class="legend-item"><i class="dot" style="background: #fff; border:1px solid #d1d5db;"></i> नहीं देखा</span>
+          </div>
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultView" class="hidden">
+      <div class="card" style="text-align: center;">
+        <h2 style="color: var(--primary); margin-bottom: 4px;">टेस्ट परिणाम (Result)</h2>
+        <p id="saveStatus" style="font-size: 13px; color: var(--muted); margin-bottom: 8px;">रिजल्ट सेव हो रहा है...</p>
+
+        <div class="result-stats">
+          <div class="stat-box">
+            <div class="stat-val" id="resScore" style="color: var(--primary);">0/0</div>
+            <div class="stat-lbl">कुल स्कोर</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="resPercent" style="color: var(--success);">0%</div>
+            <div class="stat-lbl">प्रतिशत</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="resWrong" style="color: var(--danger);">0</div>
+            <div class="stat-lbl">गलत उत्तर</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="resSkipped" style="color: var(--warning);">0</div>
+            <div class="stat-lbl">छोड़े गए</div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="location.reload()">दोबारा टेस्ट दें</button>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 12px;">उत्तर कुंजी और व्याख्या (Answer Key)</h3>
+        <div id="reviewContainer"></div>
+      </div>
+    </section>
+  </main>
 
   <script>
-    // यहाँ अपना Apps Script Web App URL डालें
-    const API_URL = "https://script.google.com/macros/s/AKfycbx4vOX2z_jwhpcW6435feXSSeGAU7O9_FNqUGjEcBrs8fNTbUEMntprLLwYqWon7oiU5A/exec";
+    const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbx4vOX2z_jwhpcW6435feXSSeGAU7O9_FNqUGjEcBrs8fNTbUEMntprLLwYqWon7oiU5A/exec";
 
     const urlParams = new URLSearchParams(window.location.search);
-    const TEST_ID = urlParams.get("testID") || "T1";
+    const API_URL = (urlParams.get("api") || DEFAULT_API_URL).trim();
+    const TEST_ID = (urlParams.get("testID") || "").trim();
+    const TEST_NAME = (urlParams.get("testName") || "").trim();
+    const USER_NAME = (urlParams.get("name") || "Guest").trim();
+    const USER_EMAIL = (urlParams.get("email") || "").trim();
+    const DEVICE_ID = (urlParams.get("deviceId") || "").trim();
+    const CUSTOM_MINUTES = Number(urlParams.get("time") || 0);
 
-    let questions = [
-      {
-        id: "Q1",
-        question: "निम्नलिखित में से कौन सी कंप्यूटर भाषा नहीं है?",
-        opt1: "पास्कल",
-        opt2: "यूनिक्स",
-        opt3: "फोरट्रान",
-        opt4: "कोबाल",
-        answer: 2,
-        marks: 1,
-        negative: 0.25,
-        explanation: "यूनिक्स एक ऑपरेटिंग सिस्टम है, जबकि पास्कल, फोरट्रान और कोबाल कंप्यूटर प्रोग्रामिंग भाषाएँ हैं।"
-      }
-    ];
-
-    let durationSeconds = 30 * 60;
+    let questions = [];
     let currentIndex = 0;
-    let userAnswers = [];
-    let markedForReview = [];
-    let visited = [];
+    let userAnswers = {};
+    let markedReview = {};
+    let visited = {};
     let timerInterval = null;
+    let remainingSeconds = 0;
     let isSubmitted = false;
 
-    const BOOKMARK_KEY = `cggk_bookmarks_${TEST_ID}`;
-    let bookmarkedIds = JSON.parse(localStorage.getItem(BOOKMARK_KEY) || "[]");
+    const OPT_LABELS = ["A", "B", "C", "D"];
 
-    function getQuestionOptions(q) {
-      if (Array.isArray(q.options) && q.options.length > 0) {
-        return q.options.map(o => String(o ?? "").trim()).filter(Boolean);
-      }
-      return [q.opt1, q.opt2, q.opt3, q.opt4, q.Option_1, q.Option_2, q.Option_3, q.Option_4]
-        .slice(0, 4)
-        .map(o => String(o ?? "").trim())
-        .filter(Boolean);
+    function showView(id) {
+      ["loadingView", "errorView", "introView", "examView", "resultView"].forEach(v => {
+        document.getElementById(v).classList.toggle("hidden", v !== id);
+      });
     }
 
-    async function init() {
-      if (API_URL) {
-        try {
-          const res = await fetch(API_URL, {
-            method: "POST",
-            body: JSON.stringify({ action: "getQuestions", testID: TEST_ID })
-          });
-          const data = await res.json();
-          if (data.success && Array.isArray(data.questions) && data.questions.length > 0) {
-            questions = data.questions;
-            if (data.testName) document.getElementById("testTitle").textContent = data.testName;
-            if (data.durationMinutes) durationSeconds = Number(data.durationMinutes) * 60;
-          }
-        } catch (err) {
-          console.log("API लोड नहीं हुआ:", err);
-        }
+    function showError(msg) {
+      document.getElementById("errorMessage").textContent = msg;
+      showView("errorView");
+    }
+
+    async function loadQuestions() {
+      if (!TEST_ID) {
+        showError("URL में testID नहीं मिला (उदाहरण: ?testID=T01)।");
+        return;
       }
 
-      userAnswers = new Array(questions.length).fill(null);
-      markedForReview = new Array(questions.length).fill(false);
-      visited = new Array(questions.length).fill(false);
-      visited[0] = true;
+      document.getElementById("headerSub").textContent = TEST_NAME || ("Test ID: " + TEST_ID);
 
+      try {
+        const endpoint = `${API_URL}?action=getQuestions&testID=${encodeURIComponent(TEST_ID)}`;
+        const res = await fetch(endpoint);
+        const data = await res.json();
+
+        if (!data.success) {
+          throw new Error(data.message || "API से एरर आया।");
+        }
+
+        questions = Array.isArray(data.questions) ? data.questions : [];
+        if (questions.length === 0) {
+          throw new Error("इस टेस्ट में अभी कोई प्रश्न उपलब्ध नहीं हैं।");
+        }
+
+        const totalMinutes = CUSTOM_MINUTES > 0 ? CUSTOM_MINUTES : Math.max(10, questions.length);
+        remainingSeconds = totalMinutes * 60;
+
+        document.getElementById("introTestTitle").textContent = TEST_NAME || ("टेस्ट: " + TEST_ID);
+        document.getElementById("introTotalQ").textContent = questions.length;
+        document.getElementById("introTime").textContent = totalMinutes + " मिनट";
+
+        showView("introView");
+      } catch (err) {
+        showError(err.message || "सर्वर से संपर्क नहीं हो सका।");
+      }
+    }
+
+    function startExam() {
+      document.getElementById("timerBox").classList.remove("hidden");
+      showView("examView");
+      visited[0] = true;
       renderQuestion();
       renderPalette();
       startTimer();
     }
 
     function startTimer() {
-      updateTimerText();
+      updateTimerDisplay();
       timerInterval = setInterval(() => {
-        if (durationSeconds <= 0) {
+        remainingSeconds--;
+        updateTimerDisplay();
+        if (remainingSeconds <= 0) {
           clearInterval(timerInterval);
-          submitTest();
-          return;
+          alert("समय समाप्त! आपका टेस्ट अपने आप सबमिट हो रहा है।");
+          submitExam();
         }
-        durationSeconds--;
-        updateTimerText();
       }, 1000);
     }
 
-    function updateTimerText() {
-      const m = Math.floor(durationSeconds / 60);
-      const s = durationSeconds % 60;
-      document.getElementById("timerDisplay").textContent =
-        `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    function updateTimerDisplay() {
+      const m = Math.floor(Math.max(0, remainingSeconds) / 60);
+      const s = Math.max(0, remainingSeconds) % 60;
+      const box = document.getElementById("timerBox");
+      box.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      if (remainingSeconds <= 60) box.classList.add("low");
     }
 
     function renderQuestion() {
       const q = questions[currentIndex];
-      const marks = q.marks ?? 1;
-      const neg = q.negative ?? 0.25;
-      document.getElementById("qNumber").textContent = `प्रश्न ${currentIndex + 1} / ${questions.length}`;
-      document.getElementById("marksBadge").textContent = `+${marks} / -${neg}`;
-      document.getElementById("qText").textContent = q.question;
+      visited[currentIndex] = true;
 
-      const labels = ["अ", "ब", "स", "द", "इ"];
-      const opts = getQuestionOptions(q);
-      const box = document.getElementById("optionsBox");
-      box.innerHTML = "";
+      document.getElementById("qCounter").textContent = `प्रश्न ${currentIndex + 1} / ${questions.length}`;
+      document.getElementById("qText").textContent = q.question || "";
+
+      const opts = [q.opt1, q.opt2, q.opt3, q.opt4];
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
 
       opts.forEach((optText, i) => {
-        const btn = document.createElement("button");
-        btn.className = "opt-btn" + (userAnswers[currentIndex] === i + 1 ? " selected" : "");
-        btn.onclick = () => selectOption(i + 1);
-        btn.innerHTML = `<span class="radio-circle"></span><span><strong>${labels[i]}.</strong> ${optText}</span>`;
-        box.appendChild(btn);
+        const optNum = i + 1;
+        const div = document.createElement("div");
+        div.className = "option-item" + (userAnswers[currentIndex] === optNum ? " selected" : "");
+        div.onclick = () => selectOption(optNum);
+
+        const badge = document.createElement("span");
+        badge.className = "opt-badge";
+        badge.textContent = OPT_LABELS[i];
+
+        const text = document.createElement("span");
+        text.textContent = String(optText ?? "");
+
+        div.appendChild(badge);
+        div.appendChild(text);
+        container.appendChild(div);
       });
+
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      renderPalette();
     }
 
     function selectOption(optNum) {
       userAnswers[currentIndex] = optNum;
       renderQuestion();
-      renderPalette();
     }
 
     function clearResponse() {
-      userAnswers[currentIndex] = null;
-      markedForReview[currentIndex] = false;
+      delete userAnswers[currentIndex];
       renderQuestion();
-      renderPalette();
     }
 
     function markForReview() {
-      markedForReview[currentIndex] = !markedForReview[currentIndex];
-      renderPalette();
-      if (currentIndex < questions.length - 1) goToQuestion(currentIndex + 1);
+      markedReview[currentIndex] = true;
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+      }
+      renderQuestion();
     }
 
     function saveAndNext() {
-      if (currentIndex < questions.length - 1) {
-        goToQuestion(currentIndex + 1);
-      } else {
-        renderPalette();
+      if (userAnswers[currentIndex]) {
+        delete markedReview[currentIndex];
       }
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+      }
+      renderQuestion();
     }
 
     function prevQuestion() {
-      if (currentIndex > 0) goToQuestion(currentIndex - 1);
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
     }
 
-    function goToQuestion(index) {
-      currentIndex = index;
-      visited[index] = true;
-      renderQuestion();
-      renderPalette();
+    function togglePalette() {
+      document.getElementById("paletteSection").classList.toggle("open");
     }
 
     function renderPalette() {
       const grid = document.getElementById("paletteGrid");
       grid.innerHTML = "";
-      let answeredCount = 0;
 
       questions.forEach((_, idx) => {
         const btn = document.createElement("button");
-        btn.className = "pal-btn";
+        btn.className = "p-btn";
         btn.textContent = idx + 1;
 
-        if (userAnswers[idx] !== null) answeredCount++;
-
-        if (markedForReview[idx]) {
-          btn.classList.add("marked");
-        } else if (userAnswers[idx] !== null) {
-          btn.classList.add("answered");
-        } else if (visited[idx]) {
-          btn.classList.add("not-answered");
-        }
         if (idx === currentIndex) btn.classList.add("current");
 
-        btn.onclick = () => goToQuestion(idx);
+        const hasAns = Boolean(userAnswers[idx]);
+        const isRev = Boolean(markedReview[idx]);
+
+        if (hasAns && isRev) btn.classList.add("answered-review");
+        else if (isRev) btn.classList.add("review");
+        else if (hasAns) btn.classList.add("answered");
+        else if (visited[idx]) btn.classList.add("visited");
+
+        btn.onclick = () => {
+          currentIndex = idx;
+          renderQuestion();
+        };
         grid.appendChild(btn);
       });
-
-      document.getElementById("answeredCount").textContent =
-        `${answeredCount}/${questions.length} उत्तरित`;
     }
 
     function confirmSubmit() {
-      if (isSubmitted) return;
-      if (confirm("क्या आप सच में परीक्षा जमा करना चाहते हैं?")) {
-        submitTest();
+      const answeredCount = Object.keys(userAnswers).length;
+      const msg = `आपने ${questions.length} में से ${answeredCount} प्रश्नों के उत्तर दिए हैं।\nक्या आप टेस्ट सबमिट करना चाहते हैं?`;
+      if (confirm(msg)) {
+        submitExam();
       }
     }
 
-    function submitTest() {
+    async function submitExam() {
       if (isSubmitted) return;
       isSubmitted = true;
       clearInterval(timerInterval);
+      document.getElementById("timerBox").classList.add("hidden");
 
-      let score = 0, maxScore = 0, correct = 0, wrong = 0, skip = 0;
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+
+      const reviewContainer = document.getElementById("reviewContainer");
+      reviewContainer.innerHTML = "";
+
       questions.forEach((q, idx) => {
-        const m = q.marks ?? 1;
-        const n = q.negative ?? 0.25;
-        maxScore += m;
-        if (userAnswers[idx] === null) {
-          skip++;
-        } else if (userAnswers[idx] === Number(q.answer)) {
-          correct++;
-          score += m;
-        } else {
-          wrong++;
-          score -= n;
+        const userAns = Number(userAnswers[idx] || 0);
+        const rightAns = Number(q.answer || 0);
+
+        if (userAns === 0) skipped++;
+        else if (userAns === rightAns) correct++;
+        else wrong++;
+
+        const card = document.createElement("div");
+        card.className = "review-card";
+
+        const title = document.createElement("div");
+        title.style.fontWeight = "700";
+        title.style.marginBottom = "8px";
+        title.textContent = `${idx + 1}. ${q.question || ""}`;
+        card.appendChild(title);
+
+        [q.opt1, q.opt2, q.opt3, q.opt4].forEach((optText, i) => {
+          const num = i + 1;
+          const optDiv = document.createElement("div");
+          optDiv.className = "review-opt";
+          if (num === rightAns) optDiv.classList.add("correct");
+          else if (num === userAns && userAns !== rightAns) optDiv.classList.add("wrong");
+
+          let suffix = "";
+          if (num === rightAns) suffix = " ✓ (सही उत्तर)";
+          if (num === userAns && userAns !== rightAns) suffix = " ✗ (आपका उत्तर)";
+
+          optDiv.textContent = `${OPT_LABELS[i]}) ${optText ?? ""}${suffix}`;
+          card.appendChild(optDiv);
+        });
+
+        if (q.explanation && String(q.explanation).trim() !== "") {
+          const exp = document.createElement("div");
+          exp.className = "explanation-box";
+          exp.innerHTML = `<strong>व्याख्या:</strong> `;
+          const span = document.createElement("span");
+          span.textContent = String(q.explanation);
+          exp.appendChild(span);
+          card.appendChild(exp);
         }
+
+        reviewContainer.appendChild(card);
       });
 
-      const percent = maxScore > 0 ? Math.max(0, ((score / maxScore) * 100)).toFixed(1) : "0";
-      document.getElementById("resScore").textContent = score.toFixed(2);
-      document.getElementById("resPercent").textContent = `${percent}%`;
-      document.getElementById("resCorrect").textContent = correct;
+      const total = questions.length;
+      const percentage = total > 0 ? ((correct / total) * 100).toFixed(2) : "0";
+
+      document.getElementById("resScore").textContent = `${correct} / ${total}`;
+      document.getElementById("resPercent").textContent = `${percentage}%`;
       document.getElementById("resWrong").textContent = wrong;
-      document.getElementById("resSkip").textContent = skip;
-      document.getElementById("resTotal").textContent = questions.length;
+      document.getElementById("resSkipped").textContent = skipped;
 
-      document.getElementById("examScreen").classList.add("hidden");
-      document.getElementById("topSubmitBtn").classList.add("hidden");
-      document.getElementById("resultScreen").classList.remove("hidden");
+      showView("resultView");
 
-      renderReview();
-
-      if (API_URL) {
-        fetch(API_URL, {
+      try {
+        const res = await fetch(API_URL, {
           method: "POST",
           body: JSON.stringify({
             action: "submitResult",
             testID: TEST_ID,
-            score: Number(score.toFixed(2)),
-            total: questions.length,
-            percent: Number(percent)
+            userName: USER_NAME,
+            email: USER_EMAIL,
+            deviceId: DEVICE_ID,
+            score: correct,
+            total: total
           })
-        }).catch(() => {});
-      }
-    }
-
-    function toggleBookmark(qId) {
-      const idx = bookmarkedIds.indexOf(qId);
-      if (idx === -1) bookmarkedIds.push(qId);
-      else bookmarkedIds.splice(idx, 1);
-      localStorage.setItem(BOOKMARK_KEY, JSON.stringify(bookmarkedIds));
-      renderReview();
-    }
-
-    function renderReview() {
-      const filter = document.getElementById("reviewFilter").value;
-      const list = document.getElementById("reviewList");
-      list.innerHTML = "";
-      const labels = ["अ", "ब", "स", "द", "इ"];
-
-      questions.forEach((q, idx) => {
-        const ua = userAnswers[idx];
-        const ca = Number(q.answer);
-        const status = ua === null ? "skip" : ua === ca ? "correct" : "wrong";
-
-        if (filter === "correct" && status !== "correct") return;
-        if (filter === "wrong" && status !== "wrong") return;
-        if (filter === "skip" && status !== "skip") return;
-        if (filter === "marked" && !markedForReview[idx]) return;
-        if (filter === "bookmarked" && !bookmarkedIds.includes(q.id)) return;
-
-        const tagClass = status === "correct" ? "tag-correct" : status === "wrong" ? "tag-wrong" : "tag-skip";
-        const tagText = status === "correct" ? "सही उत्तर" : status === "wrong" ? "गलत उत्तर" : "छोड़ा गया";
-
-        const opts = getQuestionOptions(q);
-        let optsHtml = "";
-        opts.forEach((opt, i) => {
-          let cls = "opt-btn";
-          if (i + 1 === ca) cls += " correct";
-          else if (i + 1 === ua && ua !== ca) cls += " wrong";
-          const mark = i + 1 === ca ? " ✓" : (i + 1 === ua && ua !== ca ? " ✗" : "");
-          optsHtml += `<div class="${cls}" style="cursor:default;"><strong>${labels[i]}.</strong> <span>${opt}${mark}</span></div>`;
         });
-
-        const isSaved = bookmarkedIds.includes(q.id);
-        const bmHtml = `
-          <div class="review-footer">
-            <button class="bookmark-btn ${isSaved ? "active" : ""}" onclick="toggleBookmark('${q.id}')">
-              ${isSaved ? "★ बुकमार्क किया गया" : "☆ बुकमार्क"}
-            </button>
-          </div>
-        `;
-
-        const item = document.createElement("div");
-        item.className = "card";
-        item.style.marginBottom = "12px";
-        item.innerHTML = `
-          <div class="q-meta">
-            <span class="q-num">प्रश्न ${idx + 1}</span>
-            <span class="status-tag ${tagClass}">${tagText}</span>
-          </div>
-          <div class="q-text">${q.question}</div>
-          <div class="options">${optsHtml}</div>
-          ${q.explanation ? `<div class="explain-box">💡 ${q.explanation}</div>` : ""}
-          ${bmHtml}
-        `;
-        list.appendChild(item);
-      });
-
-      if (!list.innerHTML) {
-        list.innerHTML = `<div style="text-align:center;color:var(--muted);padding:16px;">इस श्रेणी में कोई प्रश्न नहीं है।</div>`;
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById("saveStatus").textContent =
+            `रिजल्ट सुरक्षित सेव हो गया (ID: ${data.resultID})`;
+        } else {
+          document.getElementById("saveStatus").textContent =
+            "रिजल्ट सेव करने में समस्या: " + (data.message || "");
+        }
+      } catch (e) {
+        document.getElementById("saveStatus").textContent =
+          "ऑफलाइन या नेटवर्क त्रुटि के कारण रिजल्ट शीट में सेव नहीं हो सका।";
       }
     }
 
-    init();
+    loadQuestions();
   </script>
 </body>
 </html>
